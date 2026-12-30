@@ -1,0 +1,37 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1094166,
+    "appName": "Grok Bot",
+    "appType": "app",
+    "version": { "code": 1, "name": "1.0.0" },
+    "icon": "icon.png",
+    "vender": "Uso personal",
+    "description": "Hablá con tu Grok Bot desde el reloj. App personal, no oficial."
+  },
+  "permissions": ["data:os.device.info", "device:os.mic"],
+  "runtime": {
+    "apiVersion": { "compatible": "3.0", "target": "3.0", "minVersion": "3.0" }
+  },
+  "targets": {
+    "gtr4": {
+      "module": {
+        "page": { "pages": ["page/index"] },
+        "app-side": { "path": "app-side/index" },
+        "setting": { "path": "setting/index" }
+      },
+      "platforms": [
+        { "name": "gtr4-w", "deviceSource": 7930113 },
+        { "name": "gtr4", "deviceSource": 7930112 },
+        { "name": "gtr4-le", "deviceSource": 7864577 }
+      ],
+      "designWidth": 466
+    }
+  },
+  "i18n": {
+    "es-ES": { "appName": "Grok Bot" },
+    "en-US": { "appName": "Grok Bot" }
+  },
+  "defaultLanguage": "es-ES",
+  "debug": false
+}
