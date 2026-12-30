@@ -22,8 +22,8 @@ marcar() {
     rm -rf "$carpeta/parte" && mkdir "$carpeta/parte"
     (
       cd "$carpeta/parte"
-      unzip -q -X "$salida" $parte.zip
-      unzip -q -X $parte.zip app.json
+      unzip -q "$salida" $parte.zip
+      unzip -q $parte.zip app.json
       sed -i -E "s/\"mode\":\"production\"/\"mode\":\"preview\"/; s/\"expiredTime\":[0-9]+/\"expiredTime\":$2/" app.json
       grep -q '"mode":"preview"' app.json
       zip -q -X $parte.zip app.json

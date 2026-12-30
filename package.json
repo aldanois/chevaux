@@ -4,9 +4,13 @@
   "private": true,
   "description": "Grok Bot en el Amazfit GTR 4 (app no oficial)",
   "scripts": {
+    "postinstall": "node herramientas/adaptar.js",
     "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@zeppos/zml": "0.0.50"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }

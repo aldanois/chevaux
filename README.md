@@ -6,23 +6,25 @@ App para hablarle a tu **Grok Bot** desde el reloj. Tocás, hablás y el mensaje
 
 *Capturas de un GTR 4 virtual con una respuesta de ejemplo.*
 
-Es una app personal, no oficial, sin relación con xAI ni con Zepp. Los nombres de menús van en inglés. En español son Perfil, Configuración, Acerca de, Modo desarrollador y Escanear, o parecidos.
+Es una app personal, no oficial, sin relación con xAI ni con Zepp. Los nombres de menús van en inglés. En español son Dispositivo, General, Modo desarrollador y Escanear, o parecidos.
 
 ## 1. Instalala en el reloj
 
 El código se escanea dentro de la app Zepp, no con la cámara del teléfono. La opción está escondida hasta que activás el modo desarrollador.
 
-1. En la app Zepp: **Profile → Settings → About** y tocá **7 veces seguidas el ícono de Zepp**, hasta que salga un aviso.
-2. Volvé a **Profile**, tocá tu **GTR 4**, bajá hasta el final y entrá en **Developer Mode**.
-3. Tocá el **+** de arriba a la derecha y después **Scan**.
+1. En la app Zepp, andá a tu perfil, **Settings → About**, y tocá **7 veces seguidas el ícono de Zepp**, hasta que salga un aviso.
+2. Andá a la pestaña **Device**, bajá hasta el final y entrá en **General → Developer Mode**. No es el **Developer Mode** de Settings: ese solo lo prende y lo apaga.
+3. Tocá el **+** de arriba a la derecha y después **Scan**. Acá está la [captura oficial de Zepp](https://docs.zepp.com/docs/guides/tools/watchface/guides/scanCode/).
 4. Escaneá este código desde otra pantalla (computadora, tablet u otro teléfono):
 
    <img src="instalar/qr.png" alt="Código QR para instalar" width="260">
 
    Si tenés solo el teléfono, guardá la imagen en la galería y elegila con el botón de galería de la pantalla de **Scan**.
-5. Aceptá el permiso del micrófono. La app aparece en la lista de apps del reloj como **Grok Bot**.
+5. Tocá **Install** y aceptá el permiso del micrófono. La app aparece en la lista de apps del reloj como **Grok Bot**.
 
-Si ese código da error, probá con [el alternativo](instalar/qr-alternativo.png). Los paquetes de Zepp traen un vencimiento de 48 horas y este se armó el 30 de diciembre de 2026. Si pasó más tiempo y no se instala, [instalala desde una computadora](#instalarla-desde-una-computadora).
+En versiones viejas de Zepp no hay pestaña **Device**: el camino es **Profile → tu GTR 4 → Developer Mode**.
+
+Ese código vence a las 48 horas de armado (30 de diciembre de 2026). Si ya venció o da error, probá con [el alternativo](instalar/qr-alternativo.png), que dura 10 años. Si tampoco anda, [instalala desde una computadora](#instalarla-desde-una-computadora).
 
 ## 2. Conectá tu Bot
 
@@ -37,7 +39,7 @@ Necesitás la app Grok Bot andando, con un plan que la incluya.
    ```
 
 2. Abrí el perfil de tu Bot, y en **Routines** entrá en **Reloj**. En la sección **Webhook** están la dirección (**URL**) y la clave: se copian con un toque.
-3. En la app Zepp: **Profile → tu GTR 4 → Developer Mode → Mini Program → Grok Bot → Settings**. Pegá ahí la dirección y la clave.
+3. En la app Zepp volvé a **Device → General → Developer Mode** y entrá en **Mini Program → Grok Bot → Settings**. Pegá ahí la dirección y la clave.
 4. Abrí Grok Bot en el reloj, y con la app abierta tocá **Enviarle una prueba** en esos ajustes. Tu Bot tiene que contestar en su chat.
 
 Con esto ya podés mandarle mensajes con las frases y el teclado del reloj. Te contesta en la app Grok Bot. Para ver el aviso en la muñeca, activá **Notifications** en el perfil del Bot y las notificaciones de la app Grok Bot en Zepp.
@@ -101,7 +103,7 @@ Es el camino oficial de Zepp y sirve si el código no funciona, si venció o si 
    zeus preview
    ```
 
-3. Elegí **gtr4** y escaneá el código que aparece, igual que en la parte 1.
+3. Elegí **Amazfit GTR 4** y escaneá el código que aparece, igual que en la parte 1.
 
 Si ya la habías instalado con el código de esta página, borrala antes del reloj.
 
