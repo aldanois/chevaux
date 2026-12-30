@@ -45,7 +45,7 @@ Con esto ya podés mandarle mensajes con las frases y el teclado del reloj. Te c
 Para esto hace falta una **clave de la API de Grok**. Se paga aparte de tu plan, con saldo cargado por adelantado.
 
 1. Entrá en [console.x.ai](https://console.x.ai), cargá saldo y creá una clave (**API Keys → Create API Key**). Empieza con `xai-`.
-2. Pegala en los mismos ajustes de Zepp, en la parte 3, y tocá **Probar la clave**. Ya podés hablarle.
+2. Pegala en los mismos ajustes de Zepp, en la parte 3, y tocá **Probar la clave**. Ya podés hablarle, y por ahora te contesta en su chat.
 3. Para que además conteste en el reloj, mandale este otro mensaje a tu Bot:
 
    ```
@@ -59,6 +59,8 @@ Para esto hace falta una **clave de la API de Grok**. Se paga aparte de tu plan,
 
    Probalo ahora con el texto "Hola desde tu Bot" y decime si funcionó.
    ```
+
+   En la tarjeta podés pegar la misma clave. Mejor si creás otra para el Bot: así anulás una sin tocar la otra.
 
 4. Abrí la app en el reloj: tiene que aparecer "Hola desde tu Bot".
 
@@ -79,7 +81,7 @@ El Bot puede tardar desde unos segundos hasta varios minutos. No hace falta espe
 | --- | --- |
 | "El teléfono no contesta" | Abrí Zepp y dejala abierta un momento. En Android, sacale a Zepp el ahorro de batería. |
 | "Tu Bot no aceptó la clave" | Copiá de nuevo la dirección y la clave desde la rutina. |
-| Se queda en "Tu Bot está trabajando" | Mirá el chat del Bot: puede estar esperando que le apruebes algo. Si ahí contestó, repetí el segundo mensaje de la parte 3. |
+| "Todavía no llegó la respuesta" | Mirá el chat del Bot: puede estar esperando que le apruebes algo. Si ahí contestó, mandale de nuevo el mensaje de la parte 3. |
 | "Tu cuenta de xAI no tiene crédito" | Cargá saldo en console.x.ai. |
 | En Zepp no aparece **Settings** de la app | [Instalala desde una computadora](#instalarla-desde-una-computadora). |
 
@@ -103,13 +105,13 @@ Si ya la habías instalado con el código de esta página, borrala antes del rel
 
 ## Hablar con Grok sin pasar por el Bot
 
-En los ajustes, elegí **Grok sin Bot**. Las respuestas llegan en segundos y busca en internet, pero no conoce tus cuentas ni tus archivos. Usa la clave de la parte 3. Una pregunta cuesta menos de un centavo de dólar, y entre 1 y 4 si busca en internet (es una estimación mía según los precios publicados).
+En los ajustes, elegí **Grok sin Bot**. Las respuestas llegan en segundos y busca en internet, pero no conoce tus cuentas ni tus archivos. Usa la clave de la parte 3. Una pregunta cuesta menos de un centavo de dólar, y entre 1 y 4 si busca en internet (es una estimación según los precios publicados).
 
 ## Privacidad
 
 - Tus claves quedan guardadas en los ajustes de la app, en tu teléfono. No están en este repositorio, que es público: no las subas acá.
 - Quien tenga la dirección y la clave del webhook puede darle órdenes a tu Bot. Tratalas como una contraseña.
-- Lo que decís viaja del reloj a tu teléfono, y de ahí a los servidores de Grok. No pasa por ningún otro servidor.
+- Lo que decís viaja del reloj a tu teléfono, y de ahí directo al webhook de tu Bot y a la API de Grok. La app no usa servidores propios ni manda nada a otro lado.
 - Las respuestas del Bot se guardan un momento como archivos en tu cuenta de xAI. La app los borra al leerlos, y si no los lee vencen en un día.
 
 ## Qué está probado y qué no

@@ -26,6 +26,7 @@ import { cancelRecording, startRecording, stopRecording } from './recorder'
 import { CENTER, COLOR, SIZE, add, clear, image, label, paragraph, pill, wideButton } from './screen'
 
 const MAX_SECONDS = 30
+const PATIENCE = 60000 // pasado este tiempo, sugiere mirar también el chat del Bot
 const TALK_KEYS = [KEY_SHORTCUT, KEY_DOWN, KEY_SELECT]
 const NEEDS_KEY = ['sin_clave', 'clave_invalida', 'voz_sin_clave']
 const NOT_READY = ['sin_bot', 'sin_clave', 'voz_sin_clave']
@@ -36,6 +37,8 @@ let task = 0 // cambia al pasar de pantalla: lo que llegue tarde se descarta
 let timers = []
 let chat = [] // [{ role, content }] igual que en el teléfono
 let checking = false
+let askedAt = 0
+let notice = '' // lo que se lee en la charla mientras se espera al Bot
 // bot: ¿habla con el Grok Bot o con Grok a secas?  voz: ¿hay clave para hablar?
 let setup = Object.assign({ bot: true, voz: true, frases: PHRASES.bot }, recall())
 
@@ -185,6 +188,7 @@ function showWaiting(status, { question, close = 'Cancelar', later = {} } = {}) 
 }
 
 function ask(question) {
+  askedAt = Date.now()
   const current = setup.bot
     ? showWaiting('Avisándole a tu Bot', { question, close: 'Volver' })
     : showWaiting('Grok está pensando', { question, later: { 12: 'Sigue pensando', 30: 'Ya casi, está buscando' } })
@@ -240,9 +244,13 @@ const canCheck = () => setup.bot && setup.voz
 /** ¿Falta que el Bot conteste lo último? */
 const isWaiting = () => canCheck() && chat.length > 0 && chat[chat.length - 1].role === 'user'
 
-/** `trouble` es el aviso de por qué no se pudo leer la respuesta del Bot. */
-function showChat(trouble) {
+const waitingText = () => (Date.now() - askedAt < PATIENCE
+  ? 'Tu Bot está trabajando'
+  : 'Todavía no llegó la respuesta. Fijate también en el chat de tu Bot.')
+
+function showChat(text = waitingText()) {
   const waiting = isWaiting()
+  notice = text
   open('chat', { bright: waiting ? 180000 : 90000, canScroll: true })
   const x = 50
   const w = SIZE - x * 2
@@ -262,7 +270,7 @@ function showChat(trouble) {
   })
   if (waiting) {
     drawDots(y + 30)
-    y = paragraph({ x, y: y + 62, w, size: 27, center: true, text: trouble || 'Tu Bot está trabajando' }) + 34
+    y = paragraph({ x, y: y + 62, w, size: 27, center: true, text: notice }) + 34
   }
 
   if (setup.voz) {
@@ -278,7 +286,7 @@ function showChat(trouble) {
   add(widget.FILL_RECT, { x: 0, y: y + 70, w: 1, h: 1, color: 0 })
 
   if (lastQuestion > 76) scrollTo({ y: 64 - lastQuestion })
-  if (canCheck()) every(waiting ? 4000 : 15000, () => checkReplies(trouble))
+  if (canCheck()) every(waiting ? 4000 : 15000, checkReplies)
 }
 
 function openChat() {
@@ -287,7 +295,7 @@ function openChat() {
 }
 
 /** Le pregunta al teléfono si el Bot contestó; si hay algo nuevo, lo muestra. */
-function checkReplies(trouble) {
+function checkReplies() {
   if (checking || !canCheck()) return
   checking = true
   askPhone(page, { method: 'novedades' }, WATCH_TIMEOUT.short).then((result) => {
@@ -297,8 +305,9 @@ function checkReplies(trouble) {
       if (view !== 'home' && view !== 'chat') return // no interrumpe si está haciendo otra cosa
       vibrate(VIBRATOR_SCENE_NOTIFICATION)
       showChat()
-    } else if (view === 'chat' && isWaiting() && result.aviso !== trouble) {
-      showChat(result.aviso)
+    } else if (view === 'chat' && isWaiting()) {
+      const text = result.aviso || waitingText()
+      if (text !== notice) showChat(text)
     }
   })
 }

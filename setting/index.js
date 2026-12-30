@@ -154,7 +154,7 @@ AppSettingsPage({
       ]),
 
       note(styles.help, 'Guía: github.com/aldanois/chevaux'),
-      note(styles.help, 'App personal no oficial, sin relación con xAI. Lo que decís viaja del reloj al teléfono y de ahí a Grok, con tus claves.'),
+      note(styles.help, 'App personal no oficial, sin relación con xAI. Lo que decís viaja del reloj al teléfono y de ahí a tu Bot o a Grok, con tus claves.'),
     ])
   },
 })

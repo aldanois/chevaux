@@ -13,11 +13,12 @@ const imagenes = () => reloj.dibujado.map((w) => w.opciones.normal_src).filter(B
 const vibraciones = () => reloj.llamadas.filter(([nombre]) => nombre === 'vibrar').map(([, modo]) => modo)
 const hay = (texto) => assert.ok(textos().includes(texto), `falta "${texto}" en ${JSON.stringify(textos())}`)
 const noHay = (texto) => assert.ok(!textos().includes(texto), `sobra "${texto}"`)
+const DEMORA = 'Todavía no llegó la respuesta. Fijate también en el chat de tu Bot.'
 
 let vez = 0
 /** Abre la app de cero. `telefono` = { pedido: respuesta o función }. */
 async function abrir(t, telefono) {
-  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] })
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: new Date('2026-12-30') })
   Object.assign(reloj, { llamadas: [], dibujado: [], conectado: true })
   const pedidos = []
   const avanzar = async (ms) => {
@@ -118,7 +119,25 @@ test('si no puede leer la respuesta dice por qué, y sigue probando', async (t) 
   hay('Sin internet.')
   app.telefono.novedades = {}
   await app.avanzar(4100)
+  hay(DEMORA)
+  app.telefono.novedades = { charla: [yo('hola'), bot('¡Hola!')] }
+  await app.avanzar(4100)
+  hay('¡Hola!')
+})
+
+test('si el Bot tarda, sugiere mirar su chat y sigue esperando', async (t) => {
+  const app = await abrir(t, { estado: ESTADO, preguntar: { charla: [yo('hola')] }, novedades: {} })
+  await app.tocar('Frases')
+  reloj.dibujado.find((w) => w.tipo === 'BUTTON').opciones.click_func()
+  await app.avanzar(55000)
   hay('Tu Bot está trabajando')
+  await app.avanzar(10000)
+  hay(DEMORA)
+  noHay('Tu Bot está trabajando')
+  // El aviso se dibuja una sola vez: redibujar cada tanto movería lo que se está leyendo.
+  const antes = reloj.dibujado[0]
+  await app.avanzar(30000)
+  assert.equal(reloj.dibujado[0], antes)
   app.telefono.novedades = { charla: [yo('hola'), bot('¡Hola!')] }
   await app.avanzar(4100)
   hay('¡Hola!')
