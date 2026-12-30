@@ -6,19 +6,21 @@ App para hablarle a tu **Grok Bot** desde el reloj. Tocás, hablás y el mensaje
 
 *Capturas de un GTR 4 virtual con una respuesta de ejemplo.*
 
-Es una app personal, no oficial, sin relación con xAI ni con Zepp. Los nombres de menús van en inglés, como los muestra la app Zepp en ese idioma.
+Es una app personal, no oficial, sin relación con xAI ni con Zepp. Los nombres de menús van en inglés. En español son Perfil, Configuración, Acerca de, Modo desarrollador y Escanear, o parecidos.
 
 ## 1. Instalala en el reloj
 
-Abrí esta página **en otra pantalla** (computadora, tablet u otro teléfono), porque el código se escanea con tu teléfono.
+El código se escanea dentro de la app Zepp, no con la cámara del teléfono. La opción está escondida hasta que activás el modo desarrollador.
 
-1. En la app Zepp: **Profile → Settings → About** y tocá **7 veces el ícono de Zepp**. Se activa el modo desarrollador.
-2. **Profile → tu GTR 4**, bajá hasta el final y entrá en **Developer Mode**.
-3. Tocá **Scan** (o **+ → Scan**) y escaneá este código:
+1. En la app Zepp: **Profile → Settings → About** y tocá **7 veces seguidas el ícono de Zepp**, hasta que salga un aviso.
+2. Volvé a **Profile**, tocá tu **GTR 4**, bajá hasta el final y entrá en **Developer Mode**.
+3. Tocá el **+** de arriba a la derecha y después **Scan**.
+4. Escaneá este código desde otra pantalla (computadora, tablet u otro teléfono):
 
    <img src="instalar/qr.png" alt="Código QR para instalar" width="260">
 
-4. Aceptá el permiso del micrófono. La app aparece en la lista de apps del reloj como **Grok Bot**.
+   Si tenés solo el teléfono, guardá la imagen en la galería y elegila con el botón de galería de la pantalla de **Scan**.
+5. Aceptá el permiso del micrófono. La app aparece en la lista de apps del reloj como **Grok Bot**.
 
 Si ese código da error, probá con [el alternativo](instalar/qr-alternativo.png). Los paquetes de Zepp traen un vencimiento de 48 horas y este se armó el 30 de diciembre de 2026. Si pasó más tiempo y no se instala, [instalala desde una computadora](#instalarla-desde-una-computadora).
 
